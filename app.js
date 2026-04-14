@@ -442,9 +442,10 @@ async function loadAudios() {
               <div class="meta">Type: ${fileType} | Uploaded: ${new Date(file.created_at).toLocaleDateString()} | Status: <strong>${file.status || "complete"}</strong></div>
           </div>
           <div class="audio-actions">
-              <button class="btn btn-primary" onclick="playFromPlaylist(${index})">▶ Play</button>
-              <button class="btn btn-primary" onclick="downloadFile('${escapeHtml(file.file_name)}')">⬇ Download</button>
-              <button class="btn btn-danger" onclick="deleteFile('${escapeHtml(file.file_name)}', this)">🗑 Delete</button>
+              <button class="btn btn-primary" onclick="playFromPlaylist(${index})" title="Play">▶</button>
+              <button class="btn btn-danger" onclick="stopPlayback()" title="Stop">⏹</button>
+              <button class="btn btn-primary" onclick="downloadFile('${escapeHtml(file.file_name)}')" title="Download">⬇</button>
+              <button class="btn btn-danger" onclick="deleteFile('${escapeHtml(file.file_name)}', this)" title="Delete">🗑</button>
           </div>
       `;
 
@@ -570,6 +571,14 @@ function playFromPlaylist(index) {
   currentIndex = index;
   playAudio(playlist[index].file_name);
   showNotification(`Now playing: ${playlist[index].file_name}`, "info");
+}
+
+function stopPlayback() {
+  if (player) {
+    player.pause();
+    player.currentTime = 0;
+    showNotification("Playback stopped", "info");
+  }
 }
 
 player.addEventListener("ended", () => {
