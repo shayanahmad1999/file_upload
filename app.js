@@ -433,8 +433,12 @@ async function loadAudios() {
         : "Unknown";
 
       div.innerHTML = `
+          <div class="audio-thumb">
+              <div class="thumb-icon">${icon}</div>
+              <div class="thumb-label">${fileType}</div>
+          </div>
           <div class="audio-info">
-              <div class="name">${icon} ${escapeHtml(file.file_name)}</div>
+              <div class="name">${escapeHtml(file.file_name)}</div>
               <div class="meta">Type: ${fileType} | Uploaded: ${new Date(file.created_at).toLocaleDateString()} | Status: <strong>${file.status || "complete"}</strong></div>
           </div>
           <div class="audio-actions">
