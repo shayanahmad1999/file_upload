@@ -440,6 +440,7 @@ async function loadAudios() {
           <div class="audio-actions">
               <button class="btn btn-primary" onclick="playFromPlaylist(${index})">▶ Play</button>
               <button class="btn btn-primary" onclick="downloadFile('${escapeHtml(file.file_name)}')">⬇ Download</button>
+              <button class="btn btn-danger" onclick="deleteFile('${escapeHtml(file.file_name)}', this)">🗑 Delete</button>
           </div>
       `;
 
@@ -503,6 +504,42 @@ function downloadFile(fileName) {
     "stream.php?file=" + encodeURIComponent(fileName) + "&download=1";
   link.download = fileName;
   link.click();
+}
+
+async function deleteFile(fileName, button) {
+  if (!confirm(`Are you sure you want to delete "${fileName}"?`)) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "...";
+
+  try {
+    const response = await fetch("delete.php?fileName=" + encodeURIComponent(fileName), {
+      method: "DELETE",
+    });
+
+    const data = await response.json();
+
+    if (response.ok && data.status === "deleted") {
+      showNotification(`"${fileName}" deleted successfully`, "success");
+      if (button.closest(".audio-card")) {
+        button.closest(".audio-card").remove();
+      }
+      if (playlist) {
+        const index = playlist.findIndex(f => f.file_name === fileName);
+        if (index > -1) {
+          playlist.splice(index, 1);
+        }
+      }
+    } else {
+      throw new Error(data.error || "Failed to delete file");
+    }
+  } catch (error) {
+    showNotification("Delete failed: " + error.message, "error");
+    button.disabled = false;
+    button.textContent = "🗑 Delete";
+  }
 }
 
 // ========== Player ==========
