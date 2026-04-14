@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediaFlow - Modern Media Upload & Stream</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <!-- Header -->
+    <div class="header">
+      <h1>MediaFlow</h1>
+      <p>Upload & Stream Your Media Files with Ease</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Upload Section -->
+      <div class="upload-section">
+        <h2>Upload Your File</h2>
+        <div id="dropZone">
+          <span class="drop-icon">📁</span>
+          <div class="drop-text">
+            <strong>Drag & Drop Your File</strong>
+            <small>or click to browse (Max 100MB, MP3/WAV/FLAC)</small>
+          </div>
+        </div>
+        <input type="file" id="fileInput" accept="audio/*,video/*" />
+      </div>
+
+      <!-- Progress Section -->
+      <div class="progress-section" id="progressSection">
+        <div class="progress-info">
+          <div>
+            <div class="progress-stat">
+              <label>Progress</label>
+              <span class="progress-stat-value" id="percent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" id="progress"></div>
+            </div>
+            <div class="progress-stat">
+              <label>Status</label>
+              <span class="progress-stat-value" id="status">Waiting...</span>
+            </div>
+          </div>
+          <div>
+            <div class="progress-stat">
+              <label>Speed</label>
+              <span class="progress-stat-value" id="speed">0 MB/s</span>
+            </div>
+            <div class="progress-stat">
+              <label>Current File</label>
+              <span
+                class="progress-stat-value"
+                id="fileName"
+                style="word-break: break-all; font-size: 0.85rem"
+                >-</span
+              >
+            </div>
+            <div class="progress-stat">
+              <label>Time Remaining</label>
+              <span class="progress-stat-value" id="timeRemaining">--:--</span>
+            </div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-danger" onclick="pauseUpload()" id="pauseBtn">
+            ⏸ Pause
+          </button>
+          <button
+            class="btn btn-success"
+            onclick="resumeUpload()"
+            id="resumeBtn"
+            style="display: none"
+          >
+            ▶ Resume
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="cancelUpload()"
+            id="cancelBtn"
+          >
+            ✕ Cancel
+          </button>
+        </div>
+      </div>
+
+      <!-- Player Section -->
+      <div style="margin-top: 2rem">
+        <h2>Now Playing</h2>
+        <video
+          id="player"
+          controls
+          style="max-width: 100%; max-height: 400px"
+        ></video>
+        <div
+          id="player-type"
+          style="
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+          "
+        ></div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div style="margin-top: 3rem">
+        <h2>Your Files</h2>
+        <div class="search-box">
+          <input type="text" id="search" placeholder="Search files..." />
+          <button class="btn btn-primary" onclick="searchFiles()">
+            Search
+          </button>
+          <button class="btn btn-primary" onclick="refreshList()"
+            title="Refresh list"
+          >
+            🔄 Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Audio List -->
+      <div class="audio-list" id="audioList"></div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
