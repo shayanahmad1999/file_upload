@@ -12,15 +12,15 @@
     <div id="notificationContainer"></div>
 
     <!-- Header -->
-    <div class="header">
+    <header class="header">
       <h1>MediaFlow</h1>
       <p>Upload & Stream Your Media Files with Ease</p>
-    </div>
+    </header>
 
     <!-- Main Container -->
-    <div class="container">
+    <main class="container">
       <!-- Upload Section -->
-      <div class="upload-section">
+      <section class="upload-section">
         <h2>Upload Your File</h2>
         <div id="dropZone">
           <span class="drop-icon">📁</span>
@@ -30,10 +30,10 @@
           </div>
         </div>
         <input type="file" id="fileInput" accept="audio/*,video/*" />
-      </div>
+      </section>
 
       <!-- Progress Section -->
-      <div class="progress-section" id="progressSection">
+      <section class="progress-section" id="progressSection">
         <div class="progress-info">
           <div>
             <div class="progress-stat">
@@ -88,10 +88,10 @@
             ✕ Cancel
           </button>
         </div>
-      </div>
+      </section>
 
       <!-- Player Section -->
-      <div style="margin-top: 2rem">
+      <section style="margin-top: 3rem">
         <h2>Now Playing</h2>
         <video
           id="player"
@@ -106,10 +106,10 @@
             color: var(--text-secondary);
           "
         ></div>
-      </div>
+      </section>
 
       <!-- Search & Filter -->
-      <div style="margin-top: 3rem">
+      <section style="margin-top: 4rem">
         <h2>Your Files</h2>
         <div class="search-box">
           <input type="text" id="search" placeholder="Search files..." />
@@ -122,14 +122,14 @@
             🔄 Refresh
           </button>
         </div>
-      </div>
+      </section>
 
       <!-- Audio List -->
       <div class="audio-list" id="audioList"></div>
 
       <!-- Pagination -->
       <div class="pagination" id="pagination"></div>
-    </div>
+    </main>
 
     <script src="app.js"></script>
   </body>
